@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Sign in{% endblock %}
+{% block bare %}
+<div class="auth-page">
+  <section class="auth-hero">
+    <div class="brand" style="padding:0">
+      <span class="brand-mark">{{ icon("pulse") }}</span>
+      <span>
+        <span class="brand-name">{{ settings.app_name }}</span><br>
+        <span class="brand-sub">{{ settings.hospital_name }}</span>
+      </span>
+    </div>
+
+    <div>
+      <h2>See the <span>sickest patient</span> first.</h2>
+      <p class="mt-2">Register arrivals, record vitals and get a risk level in seconds. The model's estimate is checked against clinical safety rules before a patient joins the queue.</p>
+
+      <svg class="ecg mt-2" viewBox="0 0 560 90" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="ecg-grad" x1="0" x2="1">
+            <stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#67e8f9"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 50 H90 l10 -6 10 6 H150 l8 10 12 -52 14 70 10 -28 H250 l12 -8 14 8 H330 l8 10 12 -52 14 70 10 -28 H430 l12 -8 14 8 H560"/>
+      </svg>
+
+      <div class="tier-cards mt-2">
+        <div class="tier-card h"><span class="t">10 min</span><b>High risk</b><span>Resuscitation or acute care</span></div>
+        <div class="tier-card m"><span class="t">30 min</span><b>Medium risk</b><span>Urgent care</span></div>
+        <div class="tier-card l"><span class="t">2 hrs</span><b>Low risk</b><span>General OPD</span></div>
+      </div>
+    </div>
+
+    <p class="auth-foot" style="margin:0">Decision support only. Final priority is always a clinician's call.</p>
+  </section>
+
+  <section class="auth-form">
+    <form method="post" action="/login" autocomplete="on" class="auth-card">
+      <input type="hidden" name="csrf_token" value="{{ csrf }}">
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <h1>Welcome back</h1>
+      <p class="muted">Sign in with your hospital staff account.</p>
+
+      {% if error %}<div class="flash flash-error mb-2">{{ error }}</div>{% endif %}
+
+      <div class="field mb-2 mt-2">
+        <label for="username">Username</label>
+        <div class="input-icon">{{ icon("user") }}
+          <input class="input" id="username" name="username" value="{{ username or '' }}" autocomplete="username" autofocus required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-icon">{{ icon("lock") }}
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block mt-3">Sign in</button>
+
+      {% if settings.demo_mode %}
+      <div class="demo-accounts">
+        <div class="lbl"><span>Try a demo account</span><span>password <code>{{ settings.demo_password }}</code></span></div>
+        <div class="demo-grid">
+          {% for u, role in [("admin", "Administrator"), ("reception", "Reception"), ("nurse", "Triage nurse"), ("dr.hamid", "Emergency doctor"), ("dr.usman", "Cardiologist")] %}
+          <button type="button" data-demo-user="{{ u }}" data-demo-pass="{{ settings.demo_password }}"><b>{{ u }}</b><span>{{ role }}</span></button>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </form>
+  </section>
+</div>
+{% endblock %}
