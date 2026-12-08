@@ -56,7 +56,7 @@ Every step is written to a timeline on the visit, so you can see who did what an
 You need **Python 3.10 or newer** and Git.
 
 ```bash
-git clone https://github.com/muzammilmagsi/triage-system-ann-build.git
+git clone https://github.com/muzamilmagsi50-cpu/triage-system-ann-build.git
 cd triage-system-ann-build
 
 python3 -m venv .venv
